@@ -15,5 +15,16 @@ namespace Gestion_Reuniones.Domain.Entities
         // Navegación
         public ICollection<Asistencia> Asistencias { get; set; } = new List<Asistencia>();
         public ICollection<Acuerdo> Acuerdos { get; set; } = new List<Acuerdo>();
+
+        public Reunion() { }
+
+        public Reunion(string titulo, string descripcion, DateTime fechaHora, string lugar, string estado = "Programada")
+        {
+            Titulo = titulo;
+            Descripcion = descripcion;
+            FechaHora = fechaHora;
+            Lugar = lugar;
+            Estado = estado;
+        }
     }
 }

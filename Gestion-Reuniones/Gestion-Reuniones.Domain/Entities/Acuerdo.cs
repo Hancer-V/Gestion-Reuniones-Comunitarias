@@ -16,5 +16,18 @@ namespace Gestion_Reuniones.Domain.Entities
         // Navegación
         public Reunion? Reunion { get; set; }
         public Residente? ResidenteResponsable { get; set; }
+
+
+        public Acuerdo() { }
+
+        public Acuerdo(int reunionId, int? residenteResponsableId, string titulo, string descripcion, DateTime fechaLimite, string estadoSeguimiento = "Pendiente")
+        {
+            ReunionId = reunionId;
+            ResidenteResponsableId = residenteResponsableId;
+            Titulo = titulo;
+            Descripcion = descripcion;
+            FechaLimite = fechaLimite;
+            EstadoSeguimiento = estadoSeguimiento;
+        }
     }
 }

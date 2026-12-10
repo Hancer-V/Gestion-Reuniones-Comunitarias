@@ -1,7 +1,5 @@
-﻿using Gestion_Reuniones.Domain.Entities;
-using Gestion_Reuniones.Infrastructure.Exceptions;
-using Gestion_Reuniones.Infrastructure.Interfaces;
-using Gestion_Reuniones.Infrastructure.Models;
+﻿using Gestion_Reuniones.Application.Contract;
+using Gestion_Reuniones.Application.Dtos.Reunion;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Gestion_Reuniones.API.Controllers
@@ -10,86 +8,42 @@ namespace Gestion_Reuniones.API.Controllers
     [ApiController]
     public class ReunionController : ControllerBase
     {
-        private readonly IReunionRepository _repository;
-
-        public ReunionController(IReunionRepository repository) => _repository = repository;
+        private readonly IReunionService _service;
+        public ReunionController(IReunionService service) => _service = service;
 
         [HttpGet]
-        public async Task<IActionResult> GetAll()
-        {
-            var items = await _repository.GetAllAsync();
-            return Ok(items.Select(x => new ReunionModel
-            {
-                Id = x.Id,
-                Titulo = x.Titulo,
-                Descripcion = x.Descripcion,
-                FechaHora = x.FechaHora,
-                Lugar = x.Lugar,
-                Estado = x.Estado
-            }));
-        }
+        public async Task<IActionResult> GetAll() => Ok(await _service.GetAllAsync());
+
+        [HttpGet("filtrar")]
+        public async Task<IActionResult> GetByEstado([FromQuery] string estado)
+    => Ok(await _service.GetAllAsync(estado));
 
         [HttpGet("{id}")]
         public async Task<IActionResult> GetById(int id)
         {
-            var x = await _repository.GetByIdAsync(id);
-            if (x == null) return NotFound();
-
-            return Ok(new ReunionModel
-            {
-                Id = x.Id,
-                Titulo = x.Titulo,
-                Descripcion = x.Descripcion,
-                FechaHora = x.FechaHora,
-                Lugar = x.Lugar,
-                Estado = x.Estado
-            });
+            var result = await _service.GetByIdAsync(id);
+            return result.Success ? Ok(result) : NotFound(result);
         }
 
         [HttpPost]
-        public async Task<IActionResult> Create([FromBody] ReunionModel model)
+        public async Task<IActionResult> Save([FromBody] ReunionSaveDto dto)
         {
-            try
-            {
-                var entity = new Reunion
-                {
-                    Titulo = model.Titulo,
-                    Descripcion = model.Descripcion,
-                    FechaHora = model.FechaHora,
-                    Lugar = model.Lugar,
-                    Estado = model.Estado
-                };
-                await _repository.AddAsync(entity);
-                model.Id = entity.Id;
-                return CreatedAtAction(nameof(GetById), new { id = entity.Id }, model);
-            }
-            catch (ReunionException ex) { return BadRequest(new { error = ex.Message }); }
+            var result = await _service.SaveAsync(dto);
+            return result.Success ? CreatedAtAction(nameof(GetById), new { id = result.Data!.Id }, result) : BadRequest(result);
         }
 
-        [HttpPut("{id}")]
-        public async Task<IActionResult> Update(int id, [FromBody] ReunionModel model)
+        [HttpPut]
+        public async Task<IActionResult> Update([FromBody] ReunionUpdateDto dto)
         {
-            var existing = await _repository.GetByIdAsync(id);
-            if (existing == null) return NotFound();
-
-            existing.Titulo = model.Titulo;
-            existing.Descripcion = model.Descripcion;
-            existing.FechaHora = model.FechaHora;
-            existing.Lugar = model.Lugar;
-            existing.Estado = model.Estado;
-
-            await _repository.UpdateAsync(existing);
-            return NoContent();
+            var result = await _service.UpdateAsync(dto);
+            return result.Success ? Ok(result) : BadRequest(result);
         }
 
         [HttpDelete("{id}")]
-        public async Task<IActionResult> Delete(int id)
+        public async Task<IActionResult> Remove(int id)
         {
-            var existing = await _repository.GetByIdAsync(id);
-            if (existing == null) return NotFound();
-
-            await _repository.DeleteAsync(id);
-            return NoContent();
+            var result = await _service.RemoveAsync(id);
+            return result.Success ? Ok(result) : NotFound(result);
         }
     }
 }

@@ -15,5 +15,16 @@ namespace Gestion_Reuniones.Domain.Entities
         // Navegación
         public Reunion? Reunion { get; set; }
         public Residente? Residente { get; set; }
+
+        public Asistencia() { }
+
+        public Asistencia(int reunionId, int residenteId, bool asistio, DateTime? horaLlegada, string observaciones = "")
+        {
+            ReunionId = reunionId;
+            ResidenteId = residenteId;
+            Asistio = asistio;
+            HoraLlegada = horaLlegada;
+            Observaciones = observaciones;
+        }
     }
 }
