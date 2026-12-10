@@ -426,3 +426,14 @@ FodyWeavers.xsd
 
 # Official VS Code C# Dev Kit Extension exclusion
 #*.lscache
+
+# Frontend React / Vite
+node_modules/
+dist/
+.vite/
+
+# .NET Build outputs
+bin/
+obj/
+.vs/
+*.user

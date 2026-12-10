@@ -34,6 +34,9 @@ namespace Gestion_Reuniones.Infrastructure.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<bool>("Eliminado")
+                        .HasColumnType("bit");
+
                     b.Property<string>("EstadoSeguimiento")
                         .IsRequired()
                         .HasMaxLength(30)
@@ -43,6 +46,9 @@ namespace Gestion_Reuniones.Infrastructure.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<DateTime>("FechaLimite")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("FechaModificacion")
                         .HasColumnType("datetime2");
 
                     b.Property<int?>("ResidenteResponsableId")
@@ -76,7 +82,13 @@ namespace Gestion_Reuniones.Infrastructure.Migrations
                     b.Property<bool>("Asistio")
                         .HasColumnType("bit");
 
+                    b.Property<bool>("Eliminado")
+                        .HasColumnType("bit");
+
                     b.Property<DateTime>("FechaCreacion")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("FechaModificacion")
                         .HasColumnType("datetime2");
 
                     b.Property<DateTime?>("HoraLlegada")
@@ -122,7 +134,13 @@ namespace Gestion_Reuniones.Infrastructure.Migrations
                         .HasMaxLength(30)
                         .HasColumnType("nvarchar(30)");
 
+                    b.Property<bool>("Eliminado")
+                        .HasColumnType("bit");
+
                     b.Property<DateTime>("FechaCreacion")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("FechaModificacion")
                         .HasColumnType("datetime2");
 
                     b.Property<string>("NombreCompleto")
@@ -156,6 +174,9 @@ namespace Gestion_Reuniones.Infrastructure.Migrations
                         .IsRequired()
                         .HasColumnType("nvarchar(max)");
 
+                    b.Property<bool>("Eliminado")
+                        .HasColumnType("bit");
+
                     b.Property<string>("Estado")
                         .IsRequired()
                         .HasMaxLength(30)
@@ -165,6 +186,9 @@ namespace Gestion_Reuniones.Infrastructure.Migrations
                         .HasColumnType("datetime2");
 
                     b.Property<DateTime>("FechaHora")
+                        .HasColumnType("datetime2");
+
+                    b.Property<DateTime?>("FechaModificacion")
                         .HasColumnType("datetime2");
 
                     b.Property<string>("Lugar")
