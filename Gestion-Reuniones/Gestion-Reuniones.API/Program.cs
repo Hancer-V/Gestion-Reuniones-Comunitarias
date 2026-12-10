@@ -1,4 +1,5 @@
-<<<<<<< HEAD
+using Gestion_Reuniones.Application.Contract;
+using Gestion_Reuniones.Application.Service;
 using Gestion_Reuniones.Infrastructure.Context;
 using Gestion_Reuniones.Infrastructure.Interfaces;
 using Gestion_Reuniones.Infrastructure.Repositories;
@@ -10,52 +11,42 @@ builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen();
 
-// DbContext
+// 1. Habilitar CORS para Arquitectura Distribuida (Frontend)
+builder.Services.AddCors(options =>
+{
+    options.AddPolicy("AllowFrontend", policy =>
+        policy.AllowAnyOrigin()
+              .AllowAnyMethod()
+              .AllowAnyHeader());
+});
+
+// 2. DbContext
 builder.Services.AddDbContext<GestionReunionesContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
-// Repositorios
+// 3. Repositorios (Infrastructure)
 builder.Services.AddScoped<IResidenteRepository, ResidenteRepository>();
 builder.Services.AddScoped<IReunionRepository, ReunionRepository>();
 builder.Services.AddScoped<IAcuerdoRepository, AcuerdoRepository>();
 builder.Services.AddScoped<IAsistenciaRepository, AsistenciaRepository>();
 
-var app = builder.Build();
-
-=======
-var builder = WebApplication.CreateBuilder(args);
-
-// Add services to the container.
-
-builder.Services.AddControllers();
-
-builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
+// 4. Servicios de Negocio (Application)
+builder.Services.AddScoped<IResidenteService, ResidenteService>();
+builder.Services.AddScoped<IReunionService, ReunionService>();
+builder.Services.AddScoped<IAcuerdoService, AcuerdoService>();
+builder.Services.AddScoped<IAsistenciaService, AsistenciaService>();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
-
-app.UseHttpsRedirection();
-
-app.UseAuthorization();
-
->>>>>>> a96f69715b83a79c03e42d579bc9579206f6c8b5
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
     app.UseSwaggerUI();
 }
 
-<<<<<<< HEAD
 app.UseHttpsRedirection();
+app.UseCors("AllowFrontend");
 app.UseAuthorization();
 app.MapControllers();
 
 app.Run();
-=======
-
-app.MapControllers();
-
-app.Run();
->>>>>>> a96f69715b83a79c03e42d579bc9579206f6c8b5

@@ -16,5 +16,18 @@ namespace Gestion_Reuniones.Domain.Entities
         // Navegación
         public ICollection<Asistencia> Asistencias { get; set; } = new List<Asistencia>();
         public ICollection<Acuerdo> AcuerdosResponsable { get; set; } = new List<Acuerdo>();
+
+
+        public Residente() { }
+
+        public Residente(string nombreCompleto, string documentoIdentidad, string telefono, string correo, string unidadVivienda, bool activo = true)
+        {
+            NombreCompleto = nombreCompleto;
+            DocumentoIdentidad = documentoIdentidad;
+            Telefono = telefono;
+            Correo = correo;
+            UnidadVivienda = unidadVivienda;
+            Activo = activo;
+        }
     }
 }
