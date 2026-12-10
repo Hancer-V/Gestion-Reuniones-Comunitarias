@@ -17,7 +17,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Controllers\" />
+    <ProjectReference Include="..\Gestion-Reuniones.Application\Gestion-Reuniones.Application.csproj" />
+    <ProjectReference Include="..\Gestion-Reuniones.Infrastructure\Gestion-Reuniones.Infrastructure.csproj" />
   </ItemGroup>
 
   <ItemGroup>
